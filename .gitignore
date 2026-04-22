@@ -1,5 +1,11 @@
 .DS_Store
 
+# Environment files — NEVER commit secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
 # Python
 __pycache__/
 *.py[cod]
@@ -10,6 +16,7 @@ __pycache__/
 # Virtual envs
 .venv/
 .venv_prd/
+.venv_train/
 venv/
 ENV/
 
@@ -27,3 +34,12 @@ backend/db/*.db
 # Jupyter
 .ipynb_checkpoints/
 
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ML model weights (large binary — use Railway volume or LFS)
+backend/models/*.pt
+backend/models/*.h5
+backend/models/*.onnx
